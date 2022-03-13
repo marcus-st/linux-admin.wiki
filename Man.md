@@ -1,4 +1,4 @@
-Man sektioner
+Sektioner
 
 1. User commands
 2. Programming interfaces for kernel system calls
