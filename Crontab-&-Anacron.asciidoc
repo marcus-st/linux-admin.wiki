@@ -1,0 +1,38 @@
+Cron
+
+Configured through “crontab"
+Add new "crontab -e"
+
+ PATH=/sbin:/bin:/usr/bin:/usr/local/bin
+ MAILTO=admin1@example.com,a21login@example.com
+ SHELL=/bin/tcsh
+  .----------------- minute (0-59)
+  | 		.-------------- hour (0-23)
+  | 		| 		.---------- day of month (1-31)
+  | 		| 		| 		.------- month (1-12) OR jan,feb,mar,apr ...
+  | 		| 		| 		| 		.---- day of week (0-7) (Sun=0 or 7) OR sun,mon,...,sat
+  | 		| 		| 		| 		|
+  0 		2 		*/2	        * 		*      du -h --max-depth=1 / >/var/log/diskusage.txt
+  30 	        22 	        * 	        * 	        1      (cd /home/a21login/project ; make)
+
+Anacron
+
+Executes all files in directories
+
+ /etc/cron.hourly/, /etc/cron.daily/, /etc/cron.weekly/, /etc/cron.monthly/
+
+ SHELL=/bin/sh
+ PATH=/sbin:/bin:/usr/sbin:/usr/bin
+ MAILTO=root
+ # the maximal random delay added to the base delay of the jobs
+ RANDOM_DELAY=45
+ # the jobs will be started during the following hours only
+ START_HOURS_RANGE=3-22
+ # 		.-------------------------------- period in days
+ # 		| 			.----------------------- delay in minutes
+ # 		| 			| 		.-------------- job-identifier
+ # 		| 			| 		| 						.-- command
+ # 		| 			| 		| 						|
+		1 			5 		cron.daily 		nice run-parts /etc/cron.daily
+		7 			25 	        cron.weekly	 	nice run-parts /etc/cron.weekly
+                @monthly 	        45 	        cron.monthly 	        nice run-parts /etc/cron.monthly
